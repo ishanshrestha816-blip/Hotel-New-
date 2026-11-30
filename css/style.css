@@ -1,0 +1,123 @@
+
+/* HotelSphere - Additional CSS Styling */
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Smooth transitions */
+a,
+button,
+.button,
+.room,
+.service,
+.about-section,
+.contact-form,
+.booking-container {
+    transition: all 0.3s ease;
+}
+
+/* Navigation hover effect */
+nav a {
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+nav a:hover {
+    color: #967044;
+    transform: translateY(-2px);
+}
+
+/* Button hover animation */
+.button,
+button {
+    transition: background-color 0.3s ease,
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.button:hover,
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* CSS Grid for room cards */
+.rooms {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+/* CSS Grid for service cards */
+.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+/* Card hover animation */
+.room:hover,
+.service:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Image hover effect */
+.room img,
+.service img {
+    transition: transform 0.4s ease;
+}
+
+.room:hover img,
+.service:hover img {
+    transform: scale(1.03);
+}
+
+/* Responsive design */
+@media (max-width: 700px) {
+    .rooms,
+    .services {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav a {
+        margin-left: 0;
+    }
+
+    .about-section {
+        flex-direction: column;
+    }
+
+    .about-section img {
+        width: 100%;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

@@ -264,6 +264,7 @@
         }
 
     </style>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
@@ -396,6 +397,7 @@
                         placeholder="Write your message here..."
                         required
                     ></textarea>
+                    <p id="character-count">0 characters</p>
 
                     <button type="submit" class="button">
                         Send Message
@@ -443,21 +445,73 @@
 
 
     <!-- Contact form JavaScript -->
+     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 
     <script>
 
-        function sendMessage(event) {
+        
 
-            event.preventDefault();
+$(document).ready(function () {
 
-            document.getElementById("message").innerHTML =
-                "Thank you for contacting HotelSphere! Your message has been received in this demo.";
+    // Live character counter using jQuery
+    $("#message-text").on("input", function () {
+        var count = $(this).val().length;
 
-            document.querySelector(".contact-form form").reset();
+        $("#character-count").text(count + " characters");
+    });
 
-            return false;
+});
 
-        }
+// Save contact messages
+function sendMessage(event) {
+    event.preventDefault();
+
+// Validate name
+var name = $("#name").val().trim();
+
+if (name.length < 3) {
+    alert("Please enter a name with at least 3 characters.");
+    return false;
+}
+
+// Validate message
+var message = $("#message-text").val().trim();
+
+if (message.length < 10) {
+    alert("Your message must contain at least 10 characters.");
+    return false;
+}
+
+
+    var contact = {
+        name: $("#name").val().trim(),
+        email: $("#email").val().trim(),
+        subject: $("#subject").val().trim(),
+        message: $("#message-text").val().trim(),
+        date: new Date().toLocaleString()
+    };
+
+    var messages =
+        JSON.parse(localStorage.getItem("hotelsphereMessages")) || [];
+
+    messages.push(contact);
+
+    localStorage.setItem(
+        "hotelsphereMessages",
+        JSON.stringify(messages)
+    );
+
+    $("#message").text(
+        "Thank you for contacting HotelSphere! Your message has been saved successfully."
+    );
+
+    $(".contact-form form")[0].reset();
+
+    $("#character-count").text("0 characters");
+
+    return false;
+}
+
 
     </script>
 
