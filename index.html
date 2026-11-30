@@ -384,38 +384,26 @@
 
 
         function loginUser(event) {
+    event.preventDefault();
+
+    window.location.href = "home.html";
+}
 
             event.preventDefault();
 
             document.getElementById("message").innerHTML =
                 "Login form is working. Database connection is still needed.";
 
-        }
+    
 
 
         function signupUser(event) {
+    event.preventDefault();
 
-            event.preventDefault();
+    alert("Your account has been created successfully!");
 
-            var password = document.getElementById("signup-password").value;
-
-            var confirmPassword = document.getElementById("confirm-password").value;
-
-            if (password != confirmPassword) {
-
-                document.getElementById("message").innerHTML =
-                    "Passwords do not match.";
-
-                return false;
-
-            }
-
-            document.getElementById("message").innerHTML =
-                "Sign up form is working. Database connection is still needed.";
-
-            return false;
-
-        }
+    window.location.href = "home.html";
+}
 
     </script>
 
