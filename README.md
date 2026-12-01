@@ -35,11 +35,14 @@ Open the folder in Visual Studio Code.
 Open index.html in a browser, or use the Live Server extension.
 Use the navigation menu to move around the site.
 
-7. Team Contributions
+7. Team Members
+Ishan Shrestha
+Kushal Ghale
+Ritik Nayak
 
 
 8. Shared Git Repository
-
+https://github.com/ishanshrestha816-blip/Hotel-New-
 
 9. Limitations
 This is a front-end demo only. Login and sign-up don't use real authentication, and booking requests stay in the user's browser instead of being sent to a hotel server.
